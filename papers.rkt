@@ -23,10 +23,8 @@
       "https://doi.org/10.33232/001c.120555")))
 
 @(define publication-list
-   (ol class: "papers"
+   (ol
        (for/list ([paper (in-list papers)])
          (apply (lambda (name authors venue url)
-                  (li (h3 (a href: url name))
-                      (p authors)
-                      (p class: "venue" venue)))
+                  (li (p (strong (a href: url name)) (br) authors (br) (cite venue))))
                 paper))))

@@ -6,13 +6,13 @@
 @(define defense "")
 @(define cv-url "")
 @(define (field label value)
-   (div (dt label) (dd (if (equal? value "") (span class: "blank" aria-label: "To be added" " ") value))))
+   (div (dt label) (dd (if (equal? value "") (span aria-label: "To be added" "________") value))))
 @page["Profile"]{
-  @section[class: "hero"]{
-    @div{@p[class: "kicker"]{Stony Brook University}
-    @h1{Rugved Pund}
-    @p[class: "intro"]{I’m a physics PhD student studying the cosmic Dark Ages through low-frequency radio observations.}}
-    @img[src: "profile.jpg" alt: "A loop of light traced against a twilight sky" width: "640" height: "960"]}
+  @section{
+    @div{@h1{Rugved Pund}
+    @p{Stony Brook University}
+    @p{I’m a physics PhD student studying the cosmic Dark Ages through low-frequency radio observations.}}
+    @img[src: "profile.jpg" alt: "A loop of light traced against a twilight sky" width: "96" height: "144"]}
   @section[id: "research"]{@h2{Research}
     @div{@p{Before the first stars formed, neutral hydrogen left a faint radio signal. My work asks how we can recover that sky-averaged 21 cm signal in the presence of much brighter Galactic emission.}
     @p{@a[href: "https://www.cosmo.bnl.gov/node/3"]{Brookhaven Cosmology & Astrophysics Group}}
