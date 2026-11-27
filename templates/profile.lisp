@@ -9,8 +9,8 @@
       (tag h1 () "Rugved Pund")
       (tag p (:class "intro")
         "I’m a physics PhD student studying the cosmic Dark Ages through low-frequency radio observations."))
-    (tag img (:src "profile.jpg" :alt "A loop of light traced against a twilight sky"
-              :width "640" :height "960")))
+    (tag img (:src "profile.jpg" :alt "Rugved Pund"
+              :width "460" :height "460")))
   (tag section (:id "research")
     (tag h2 () "Research")
     (tag div ()

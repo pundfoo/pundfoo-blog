@@ -3,9 +3,10 @@
 (defparameter *pages*
   '(("Profile" "index.html" profile-page)
     ("Publications" "publications.html" publications-page)
-    ("Software" "software.html" software-page)))
+    ("Software" "software.html" software-page)
+    ("Blog" "blog.html" blog-page)))
 
-(deftemplate page-layout (title template)
+(deftemplate page-layout (title template &optional (active-page title))
   (write-line "<!DOCTYPE html>" *html*)
   (tag html (:lang "en")
     (tag head ()
@@ -18,7 +19,7 @@
         (tag a (:class "signature" :href "index.html") "~/pund")
         (tag nav (:aria-label "Pages")
           (loop for (label href) in *pages* do
-            (if (string= title label)
+            (if (string= active-page label)
                 (tag a (:href href :aria-current "page") (escape-html label))
                 (tag a (:href href) (escape-html label))))))
       (tag main () (funcall template)))))

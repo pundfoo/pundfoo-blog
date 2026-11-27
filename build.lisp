@@ -31,7 +31,7 @@
 
 (dolist (file '("publications-data.lisp" "templates/layout.lisp"
                 "templates/publications.lisp" "templates/profile.lisp"
-                "templates/software.lisp"))
+                "templates/software.lisp" "blog-posts.lisp" "templates/blog.lisp"))
   (load (merge-pathnames file *source*) :external-format :utf-8))
 
 (defun copy-asset (source destination)
@@ -44,14 +44,22 @@
               while (plusp count)
               do (write-sequence buffer output :end count))))))
 
+(defun write-page (output filename title template &optional (active-page title))
+  (with-open-file (*html* (merge-pathnames filename output)
+                         :direction :output :if-exists :supersede
+                         :external-format :utf-8)
+    (page-layout title template active-page)))
+
 (defun build-site (output)
   (ensure-directories-exist output)
   (dolist (route *pages*)
     (destructuring-bind (title filename template) route
-      (with-open-file (*html* (merge-pathnames filename output)
-                            :direction :output :if-exists :supersede
-                            :external-format :utf-8)
-        (page-layout title template))))
+      (write-page output filename title template)))
+  (dolist (post *blog-posts*)
+    (destructuring-bind (slug title date template) post
+      (write-page output (post-url slug) title
+                  (lambda () (blog-post-page title date template))
+                  "Blog")))
   (dolist (file '("CNAME" "profile.jpg" "styles.css"))
     (copy-asset (merge-pathnames file *source*) (merge-pathnames file output)))
   (dolist (folder '("fonts/" "raylisp/" "cl-fitsio/"))

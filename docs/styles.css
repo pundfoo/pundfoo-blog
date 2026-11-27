@@ -37,7 +37,7 @@ section { min-width:0; grid-column:1/-1; border:1px solid var(--edge); backgroun
 section:has(> h2) { position:relative; margin-top:.5rem; padding-top:1.15rem }
 h2 { position:absolute; top:0; transform:translateY(-55%); background:var(--paper); padding:0 .45rem; left:.6rem; font-size:1.1rem; color:var(--accent) }
 .hero { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:2px solid var(--accent) }
-.hero img { flex:none; width:5rem; height:6rem; object-fit:cover }
+.hero img { flex:none; width:320px; max-width:100%; height:auto }
 h1,h2,h3,p,dl,dd { margin:0 }
 h1 { font-size:2.15rem; line-height:1.2; margin-bottom:.4rem }
 h3 { font-size:1.2rem; line-height:1.2 }
@@ -56,5 +56,5 @@ dl div { display:grid; grid-template-columns: minmax(0,10rem) 1fr; align-items:b
   body { margin:.6rem auto; padding:0 .55rem }
   main { grid-template-columns:minmax(0,1fr); gap:.7rem }
   nav a,.signature { padding:.38rem .48rem }
-  .hero img { width:3.5rem; height:4.5rem }
+  .hero { flex-direction:column; align-items:flex-start }
 }
