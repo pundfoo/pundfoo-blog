@@ -1,0 +1,10 @@
+(in-package :pund-site)
+
+(deftemplate software-page ()
+  (tag section (:id "software")
+    (tag h1 () "Software")
+    (tag div ()
+      (tag h3 () (tag a (:href "cl-fitsio/index.html") "cl-fitsio"))
+      (tag p () "Read and write astronomical FITS data in Common Lisp.")
+      (tag h3 () (tag a (:href "raylisp/index.html") "Raylisp"))
+      (tag p () "Common Lisp bindings for raylib."))))

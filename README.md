@@ -1,5 +1,5 @@
 # Rugved Pund’s academic website
 
-Run `make build` with Racket and Scribble installed, then open `docs/index.html`. The repository serves static files from `docs/` on the existing custom domain.
+Run `make build` or `sbcl --script build.lisp` with SBCL installed, then open `docs/index.html`. The generated site and its assets are served from `docs/` on pund.foo.
 
-Edit the profile in `index.scrbl`. Set the optional CV URL at the top when ready. Add publication records to `papers.rkt`, then rebuild and include the updated output with your source changes.
+Edit the profile copy and optional CV URL in `templates/profile.lisp`. Edit the publication records in `publications-data.lisp`. Rebuild and include the updated output with your source changes.
