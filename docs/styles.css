@@ -1,1 +1,62 @@
-/* css styles */
+@font-face {
+  font-family:"Linux Libertine";
+  src:url("fonts/LinLibertine_R.otf") format("opentype");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Linux Libertine";
+  src:url("fonts/LinLibertine_RB.otf") format("opentype");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  font-weight:700;
+  font-display:swap;
+}
+:root { color-scheme:light; --text:#20262c; --accent:#19679c; --edge:#a2adb6; --paper:#ffffff }
+* { box-sizing:border-box }
+body { max-width:64rem; margin:1.25rem auto; padding:0 1rem; color:var(--text); background:#f4f6f8; font:1.1rem/1.42 "Linux Libertine", Baskerville, Georgia, serif }
+header { font:1rem/1.45 "JetBrains Mono", monospace; display:flex; align-items:stretch; flex-wrap:wrap; background:#e4e9ed; color:#20262c; border:1px solid #e4e9ed }
+.signature, nav a { display:inline-flex; align-items:center; padding:.38rem .85rem; color:inherit; text-decoration:none }
+.signature { margin-right:auto; font-weight:bold }
+nav { display:flex; flex-wrap:wrap }
+nav a[aria-current] { background:#ff7f0e; color:#20262c; font-weight:bold }
+nav a:hover { text-decoration:underline }
+main { display:grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap:1rem; margin-top:1rem }
+section { min-width:0; grid-column:1/-1; border:1px solid var(--edge); background:var(--paper); padding:1rem; overflow-wrap:anywhere }
+#research,#contact { grid-column:auto }
+section:has(> h2) { position:relative; margin-top:.5rem; padding-top:1.15rem }
+h2 { position:absolute; top:0; transform:translateY(-55%); background:var(--paper); padding:0 .45rem; left:.6rem; font-size:1.1rem; color:var(--accent) }
+#contact h2 { color:#267426 }
+#publications h2 { color:#744795 }
+.hero { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:3px double #1f77b4 }
+.hero img { flex:none; width:5rem; height:6rem; object-fit:cover }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1 { font-size:2.15rem; line-height:1.2; margin-bottom:.4rem }
+h3 { font-size:1.2rem; line-height:1.2 }
+a { color:var(--accent); text-underline-offset:.16em }
+a:focus-visible { outline:3px solid #006e7c; outline-offset:1px }
+p + p,p + h3 { margin-top:.6rem }
+.kicker,.venue,dt { color:#53606b; font-size:1rem }
+dl { margin-top:.8rem; border-top:1px dashed var(--edge); padding-top:.5rem }
+dl div { display:grid; grid-template-columns: minmax(0,10rem) 1fr; align-items:baseline }
+.blank { display:inline-block; width:min(7rem,100%); border-bottom:1px solid var(--edge) }
+.papers { margin:.75rem 0 0; padding-left:2.1rem }
+.papers li { padding:.4rem 0 }
+.papers li + li { border-top:1px dashed var(--edge) }
+.papers p { margin:.08rem 0 }
+@media(max-width:700px) {
+  body { margin:.6rem auto; padding:0 .55rem }
+  main { grid-template-columns:minmax(0,1fr); gap:.7rem }
+  nav a,.signature { padding:.38rem .48rem }
+  .hero img { width:3.5rem; height:4.5rem }
+}
